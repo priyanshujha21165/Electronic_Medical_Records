@@ -1,0 +1,62 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+/* --- Dashboard Styling Enhancements --- */
+.info-box {
+    border-radius: 0.75rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.info-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+.card {
+    border-radius: 0.75rem;
+}
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+}
+.badge {
+    font-size: 0.85rem;
+    padding: 0.45em 0.6em;
+}
+.bg-gradient-info {
+    background: linear-gradient(45deg, #1e90ff, #00bfff) !important;
+}
+.bg-gradient-success {
+    background: linear-gradient(45deg, #28a745, #5dd167) !important;
+}
+.bg-gradient-warning {
+    background: linear-gradient(45deg, #ffc107, #ffb347) !important;
+    color: #fff !important;
+}
+.bg-gradient-danger {
+    background: linear-gradient(45deg, #dc3545, #ff6f61) !important;
+}
+
+/* form .form-control {
+    border-radius: 0.5rem;
+    padding: 0.6rem;
+}
+.bg-white {
+    background: #fff;
+}
+.table th {
+    font-weight: 600;
+}
+.btn-primary {
+    background: #2563eb;
+    border: none;
+}
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+.shadow-lg {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+ */
+/* <!-- AdminLTE 3 assets (Bootstrap 4 + FA 5) -->
+<link rel="stylesheet" href="{{ asset('plugins/fontawesome-free/css/all.min.css') }}">
+<link rel="stylesheet" href="{{ asset('dist/css/adminlte.min.css') }}">
+<script src="{{ asset('plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ asset('dist/js/adminlte.min.js') }}"></script> */
