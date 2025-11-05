@@ -107,15 +107,35 @@ Route::middleware(['auth', 'role:Admin|Super Admin'])
 
 
 // 👑 Super Admin Module
+// 👑 Super Admin Module
 Route::middleware(['auth', 'role:Super Admin'])
     ->prefix('superadmin')
     ->name('superadmin.')
     ->group(function () {
-        Route::get('/dashboard', [\App\Http\Controllers\SuperAdmin\DashboardController::class, 'index'])
+
+        // 🏠 Super Admin Dashboard
+        Route::get('/', [\App\Http\Controllers\SuperAdmin\DashboardController::class, 'index'])
             ->name('dashboard');
-        Route::get('/users', [\App\Http\Controllers\SuperAdminController::class, 'manageUsers'])
-            ->name('users.index');
+        Route::get('/dashboard', [\App\Http\Controllers\SuperAdmin\DashboardController::class, 'index'])
+            ->name('dashboard.redirect'); // optional alias
+
+        // 🧍‍♂️ Client Management
+        Route::resource('clients', \App\Http\Controllers\SuperAdmin\ClientController::class)->except(['show']);
+        Route::post('clients/{client}/deactivate', [\App\Http\Controllers\SuperAdmin\ClientController::class, 'deactivate'])
+            ->name('clients.deactivate');
+        Route::post('clients/{client}/reactivate', [\App\Http\Controllers\SuperAdmin\ClientController::class, 'reactivate'])
+            ->name('clients.reactivate');
+
+        // 💳 Subscription Actions
+        Route::post('subscriptions/{subscription}/approve', [\App\Http\Controllers\SuperAdmin\SubscriptionController::class, 'approve'])
+            ->name('subscriptions.approve');
+        Route::post('subscriptions/{subscription}/renew', [\App\Http\Controllers\SuperAdmin\SubscriptionController::class, 'renew'])
+            ->name('subscriptions.renew');
+
+        // 📦 Plan Management
+        Route::resource('plans', \App\Http\Controllers\SuperAdmin\PlanController::class)->except(['show']);
     });
+
 
 
 

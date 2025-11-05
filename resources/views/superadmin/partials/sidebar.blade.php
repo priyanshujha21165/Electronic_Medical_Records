@@ -1,4 +1,4 @@
-<aside class="main-sidebar sidebar-dark-primary elevation-4">
+<!-- <aside class="main-sidebar sidebar-dark-primary elevation-4">
   <a href="{{ route('superadmin.dashboard') }}" class="brand-link text-center">
     <span class="brand-text font-weight-light">MedicalHmr SuperAdmin</span>
   </a>
@@ -21,4 +21,12 @@
       </ul>
     </nav>
   </div>
-</aside>
+</aside> -->
+@role('Super Admin')
+<li class="nav-item">
+  <a href="{{ route('superadmin.dashboard') }}" class="nav-link {{ request()->routeIs('superadmin.*') ? 'active' : '' }}">
+    <i class="nav-icon fas fa-crown"></i>
+    <p>Superadmin</p>
+  </a>
+</li>
+@endrole
