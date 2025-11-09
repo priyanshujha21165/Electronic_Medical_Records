@@ -9,7 +9,7 @@ use App\Http\Controllers\BillController;
 use App\Http\Controllers\ReceptionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DoctorController;
-use App\Http\Controllers\SuperAdminController;
+use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -114,26 +114,26 @@ Route::middleware(['auth', 'role:Super Admin'])
     ->group(function () {
 
         // 🏠 Super Admin Dashboard
-        Route::get('/', [\App\Http\Controllers\SuperAdmin\DashboardController::class, 'index'])
+        Route::get('/', [SuperAdminDashboardController::class, 'index'])
             ->name('dashboard');
-        Route::get('/dashboard', [\App\Http\Controllers\SuperAdmin\DashboardController::class, 'index'])
+        Route::get('/dashboard', [SuperAdminDashboardController::class, 'index'])
             ->name('dashboard.redirect'); // optional alias
 
         // 🧍‍♂️ Client Management
-        Route::resource('clients', \App\Http\Controllers\SuperAdmin\ClientController::class)->except(['show']);
-        Route::post('clients/{client}/deactivate', [\App\Http\Controllers\SuperAdmin\ClientController::class, 'deactivate'])
+        Route::resource('clients', SuperAdminDashboardController::class)->except(['show']);
+        Route::post('clients/{client}/deactivate', [SuperAdminDashboardController::class, 'deactivate'])
             ->name('clients.deactivate');
-        Route::post('clients/{client}/reactivate', [\App\Http\Controllers\SuperAdmin\ClientController::class, 'reactivate'])
+        Route::post('clients/{client}/reactivate', [SuperAdminDashboardController::class, 'reactivate'])
             ->name('clients.reactivate');
 
         // 💳 Subscription Actions
-        Route::post('subscriptions/{subscription}/approve', [\App\Http\Controllers\SuperAdmin\SubscriptionController::class, 'approve'])
+        Route::post('subscriptions/{subscription}/approve', [SuperAdminDashboardController::class, 'approve'])
             ->name('subscriptions.approve');
-        Route::post('subscriptions/{subscription}/renew', [\App\Http\Controllers\SuperAdmin\SubscriptionController::class, 'renew'])
+        Route::post('subscriptions/{subscription}/renew', [SuperAdminDashboardController::class, 'renew'])
             ->name('subscriptions.renew');
 
         // 📦 Plan Management
-        Route::resource('plans', \App\Http\Controllers\SuperAdmin\PlanController::class)->except(['show']);
+        Route::resource('plans', SuperAdminDashboardController::class)->except(['show']);
     });
 
 
