@@ -2,14 +2,22 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\BillController;
 use App\Http\Controllers\ReceptionController;
+
+// Admin
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DoctorController;
+
+// Super Admin
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
+use App\Http\Controllers\SuperAdmin\ClientController as SAClientController;
+use App\Http\Controllers\SuperAdmin\SubscriptionController as SASubscriptionController;
+use App\Http\Controllers\SuperAdmin\PlanController as SAPlanController;
 
 /*
 |--------------------------------------------------------------------------
@@ -67,14 +75,12 @@ Route::middleware(['auth', 'role:Receptionist|Admin|Super Admin'])
             ->only(['index', 'create', 'store', 'show']);
 
         // 📅 Appointments
-        // 📅 Appointments
-    Route::get('appointments', [AppointmentController::class, 'index'])->name('appointments.index');
-    Route::get('appointments/create', [AppointmentController::class, 'create'])->name('appointments.create');
-    Route::post('appointments', [AppointmentController::class, 'store'])->name('appointments.store');
-    Route::get('appointments/{appointment}/edit', [AppointmentController::class, 'edit'])->name('appointments.edit');
-    Route::put('appointments/{appointment}', [AppointmentController::class, 'update'])->name('appointments.update');
-    Route::delete('appointments/{appointment}', [AppointmentController::class, 'destroy'])->name('appointments.destroy');
-
+        Route::get('appointments', [AppointmentController::class, 'index'])->name('appointments.index');
+        Route::get('appointments/create', [AppointmentController::class, 'create'])->name('appointments.create');
+        Route::post('appointments', [AppointmentController::class, 'store'])->name('appointments.store');
+        Route::get('appointments/{appointment}/edit', [AppointmentController::class, 'edit'])->name('appointments.edit');
+        Route::put('appointments/{appointment}', [AppointmentController::class, 'update'])->name('appointments.update');
+        Route::delete('appointments/{appointment}', [AppointmentController::class, 'destroy'])->name('appointments.destroy');
 
         // 💳 Billing
         Route::get('bills', [BillController::class, 'index'])->name('bills.index');
@@ -97,7 +103,7 @@ Route::middleware(['auth', 'role:Admin|Super Admin'])
 
         // 🩺 Doctor Management
         Route::resource('doctors', DoctorController::class)->except(['show']);
-        // This generates:
+        // Generates:
         // admin.doctors.index   GET    /admin/doctors
         // admin.doctors.create  GET    /admin/doctors/create
         // admin.doctors.store   POST   /admin/doctors
@@ -108,36 +114,27 @@ Route::middleware(['auth', 'role:Admin|Super Admin'])
 
 
 // 👑 Super Admin Module
-// 👑 Super Admin Module
 Route::middleware(['auth', 'role:Super Admin'])
     ->prefix('superadmin')
     ->name('superadmin.')
     ->group(function () {
 
         // 🏠 Super Admin Dashboard
-        Route::get('/', [SuperAdminDashboardController::class, 'index'])
-            ->name('dashboard');
-        Route::get('/dashboard', [SuperAdminDashboardController::class, 'index'])
-            ->name('dashboard.redirect'); // optional alias
+        Route::get('/', [SuperAdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/dashboard', [SuperAdminDashboardController::class, 'index'])->name('dashboard.redirect'); // optional alias
 
         // 🧍‍♂️ Client Management
-        Route::resource('clients', SuperAdminDashboardController::class)->except(['show']);
-        Route::post('clients/{client}/deactivate', [SuperAdminDashboardController::class, 'deactivate'])
-            ->name('clients.deactivate');
-        Route::post('clients/{client}/reactivate', [SuperAdminDashboardController::class, 'reactivate'])
-            ->name('clients.reactivate');
+        Route::resource('clients', SAClientController::class)->except(['show']);
+        Route::post('clients/{client}/deactivate', [SAClientController::class, 'deactivate'])->name('clients.deactivate');
+        Route::post('clients/{client}/reactivate', [SAClientController::class, 'reactivate'])->name('clients.reactivate');
 
         // 💳 Subscription Actions
-        Route::post('subscriptions/{subscription}/approve', [SuperAdminDashboardController::class, 'approve'])
-            ->name('subscriptions.approve');
-        Route::post('subscriptions/{subscription}/renew', [SuperAdminDashboardController::class, 'renew'])
-            ->name('subscriptions.renew');
+        Route::post('subscriptions/{subscription}/approve', [SASubscriptionController::class, 'approve'])->name('subscriptions.approve');
+        Route::post('subscriptions/{subscription}/renew', [SASubscriptionController::class, 'renew'])->name('subscriptions.renew');
 
         // 📦 Plan Management
-        Route::resource('plans', SuperAdminDashboardController::class)->except(['show']);
+        Route::resource('plans', SAPlanController::class)->except(['show']);
     });
-
-
 
 
 // 🔐 Authentication (Breeze / Jetstream)
