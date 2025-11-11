@@ -3,141 +3,271 @@
 @section('title', 'Reception Dashboard')
 
 @section('content')
-<div class="bg-white p-6 rounded-lg shadow-md">
-    <h2 class="text-2xl font-semibold mb-4">Reception Dashboard</h2>
-    <p class="text-gray-700 mb-6">Welcome, {{ Auth::user()->name }}!</p>
+{{-- Container sized for laptop screens (max-w-7xl) --}}
+<div class="bg-gray-50">
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 mt-10">
 
-    {{-- 🔹 Main Navigation --}}
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <a href="{{ route('reception.patients.index') }}" class="block p-6 bg-blue-500 text-white rounded-lg shadow hover:bg-blue-600">🩺 Manage Patients</a>
-        <a href="{{ route('reception.appointments.index') }}" class="block p-6 bg-green-500 text-white rounded-lg shadow hover:bg-green-600">📅 Manage Appointments</a>
-        <a href="{{ route('reception.bills.create') }}" class="block p-6 bg-yellow-500 text-white rounded-lg shadow hover:bg-yellow-600">💰 Generate Bills</a>
+    {{-- Header --}}
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <div>
+        <h1 class="text-xl md:text-2xl font-semibold text-gray-800">Reception Dashboard</h1>
+        <p class="text-gray-500 text-xs md:text-sm">
+          Welcome, {{ Auth::user()->name }}
+          — <span class="font-medium text-indigo-600">{{ optional(Auth::user()->client)->name ?? 'Hospital' }}</span>
+        </p>
+      </div>
+
+      {{-- Quick add buttons (optional) --}}
+      <div class="flex gap-2 mt-2 md:mt-0">
+        <a href="{{ route('reception.patients.index') }}" class="px-3 py-1.5 text-xs rounded-lg bg-blue-600 text-white hover:bg-blue-700">+ New Patient</a>
+        <a href="{{ route('reception.appointments.index') }}" class="px-3 py-1.5 text-xs rounded-lg bg-blue-600 text-white hover:bg-blue-700">+ New Appointment</a>
+        <a href="{{ route('reception.bills.create') }}" class="px-3 py-1.5 text-xs rounded-lg bg-blue-600 text-white hover:bg-blue-700">+ New Bill</a>
+      </div>
     </div>
 
-    {{-- 🔹 Summary Stats --}}
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="p-4 bg-indigo-100 border-l-4 border-indigo-500 rounded"><h4 class="font-semibold text-indigo-800">Today's Patients</h4><p class="text-xl font-bold mt-1">{{ $todayPatients }}</p></div>
-        <div class="p-4 bg-green-100 border-l-4 border-green-500 rounded"><h4 class="font-semibold text-green-800">Today's Appointments</h4><p class="text-xl font-bold mt-1">{{ $todayAppointments }}</p></div>
-        <div class="p-4 bg-yellow-100 border-l-4 border-yellow-500 rounded"><h4 class="font-semibold text-yellow-800">Today's Revenue (Rs)</h4><p class="text-xl font-bold mt-1">Rs {{ number_format($todayRevenue,2) }}</p></div>
-    </div>
+   {{-- ===== Top Action Cards (interactive blue with proper spacing) ===== --}}
 
-    {{-- 🔹 Total Stats --}}
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-        <div class="p-4 bg-blue-100 border-l-4 border-blue-500 rounded"><h4 class="font-semibold text-blue-800">Total Patients</h4><p class="text-xl font-bold mt-1">{{ $totalPatients }}</p></div>
-        <div class="p-4 bg-green-100 border-l-4 border-green-500 rounded"><h4 class="font-semibold text-green-800">Total Appointments</h4><p class="text-xl font-bold mt-1">{{ $totalAppointments }}</p></div>
-        <div class="p-4 bg-yellow-100 border-l-4 border-yellow-500 rounded"><h4 class="font-semibold text-yellow-800">Total Bills</h4><p class="text-xl font-bold mt-1">{{ $totalBills }}</p></div>
-    </div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
 
-    {{-- 🔹 Smaller Charts --}}
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-        <div class="bg-white border rounded-lg shadow p-3">
-            <h3 class="text-sm font-semibold mb-2 text-gray-700">Patients (7 Days)</h3>
-            <div class="relative" style="height:180px; width:100%;">
-                <canvas id="patientsChart"></canvas>
-            </div>
+  {{-- 🩺 Manage Patients — Royal Blue → Cyan --}}
+  <a href="{{ route('reception.patients.index') }}"
+     class="group relative overflow-hidden rounded-2xl p-6 text-white shadow-lg ring-1 ring-white/10
+            transition transform hover:-translate-y-1 hover:shadow-2xl"
+     style="background:
+        radial-gradient(1200px 300px at -10% -20%, rgba(255,255,255,.14), transparent 60%),
+        radial-gradient(700px 200px at 120% 120%, rgba(255,255,255,.10), transparent 60%),
+        linear-gradient(135deg, #3b82f6 0%, #0ea5e9 100%);">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-semibold flex items-center gap-2">
+        🩺 <span>Manage Patients</span>
+      </h2>
+      <div class="opacity-90 group-hover:scale-110 transition">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11 21q-2.075 0-3.537-1.463Q6 18.075 6 16q0-2.075 1.463-3.537Q8.925 11 11 11q2.075 0 3.537 1.463Q16 13.925 16 16q0 2.075-1.463 3.537Q13.075 21 11 21ZM4 9V7h4V3h2v4h4v2H10v4H8V9Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="mt-5 grid grid-cols-2 text-sm">
+      <span class="text-white/85">Today</span>
+      <span class="text-right font-bold">{{ $todayPatients ?? 0 }}</span>
+      <span class="text-white/85 mt-1">Total</span>
+      <span class="text-right font-bold mt-1">{{ $totalPatients ?? 0 }}</span>
+    </div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-white/20"></div>
+  </a>
+
+  {{-- 📅 Manage Appointments — Indigo → Violet --}}
+  <a href="{{ route('reception.appointments.index') }}"
+     class="group relative overflow-hidden rounded-2xl p-6 text-white shadow-lg ring-1 ring-white/10
+            transition transform hover:-translate-y-1 hover:shadow-2xl"
+     style="background:
+        radial-gradient(1100px 260px at -10% -20%, rgba(255,255,255,.13), transparent 60%),
+        radial-gradient(800px 230px at 120% 120%, rgba(255,255,255,.10), transparent 60%),
+        linear-gradient(135deg, #6366f1 0%, #a855f7 100%);">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-semibold flex items-center gap-2">
+        📅 <span>Manage Appointments</span>
+      </h2>
+      <div class="opacity-90 group-hover:scale-110 transition">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 11h5v5H7v-5Zm-4 9q-.825 0-1.412-.587Q1 18.825 1 18V6q0-.825.588-1.412Q2.175 4 3 4h2V2h2v2h8V2h2v2h2q.825 0 1.413.588Q21 5.175 21 6v12q0 .825-.587 1.413Q19.825 20 19 20Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="mt-5 grid grid-cols-2 text-sm">
+      <span class="text-white/85">Today</span>
+      <span class="text-right font-bold">{{ $todayAppointments ?? 0 }}</span>
+      <span class="text-white/85 mt-1">Total</span>
+      <span class="text-right font-bold mt-1">{{ $totalAppointments ?? 0 }}</span>
+    </div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-white/20"></div>
+  </a>
+
+  {{-- 💰 Generate Bills — Emerald → Teal --}}
+  <a href="{{ route('reception.bills.create') }}"
+     class="group relative overflow-hidden rounded-2xl p-6 text-white shadow-lg ring-1 ring-white/10
+            transition transform hover:-translate-y-1 hover:shadow-2xl"
+     style="background:
+        radial-gradient(1100px 260px at -10% -20%, rgba(255,255,255,.13), transparent 60%),
+        radial-gradient(800px 230px at 120% 120%, rgba(255,255,255,.10), transparent 60%),
+        linear-gradient(135deg, #10b981 0%, #14b8a6 100%);">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-semibold flex items-center gap-2">
+        💰 <span>Generate Bills</span>
+      </h2>
+      <div class="opacity-90 group-hover:scale-110 transition">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 6h18v12H3V6Zm2 2v8h14V8H5Zm2 2h4v4H7v-4Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="mt-5 grid grid-cols-2 text-sm">
+      <span class="text-white/85">Today’s Rev.</span>
+      <span class="text-right font-bold">Rs {{ number_format($todayRevenue ?? 0, 2) }}</span>
+      <span class="text-white/85 mt-1">Total Bills</span>
+      <span class="text-right font-bold mt-1">{{ $totalBills ?? 0 }}</span>
+    </div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-white/20"></div>
+  </a>
+
+</div>
+
+
+
+    {{-- ===== Slim Dark KPI Ribbon (laptop-height) ===== --}}
+    <div class="mt-5 bg-slate-900 text-slate-100 rounded-xl shadow border border-slate-800">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 px-4 md:px-6 py-3 text-xs md:text-sm">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span class="opacity-80">Total Occupancy:</span>
+          <span class="font-semibold text-amber-300">{{ $occRate ?? '85%' }}</span>
         </div>
-
-        <div class="bg-white border rounded-lg shadow p-3">
-            <h3 class="text-sm font-semibold mb-2 text-gray-700">Revenue (7 Days)</h3>
-            <div class="relative" style="height:180px; width:100%;">
-                <canvas id="revenueChart"></canvas>
-            </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span class="opacity-80">Available Beds:</span>
+          <span class="font-semibold">{{ $bedAvail ?? 50 }}</span>
         </div>
-
-        <div class="bg-white border rounded-lg shadow p-3">
-            <h3 class="text-sm font-semibold mb-2 text-gray-700">OPD vs Emergency</h3>
-            <div class="relative" style="height:180px; width:100%;">
-                <canvas id="opdPieChart"></canvas>
-            </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span class="opacity-80">Avg ER Wait:</span>
+          <span class="font-semibold">{{ $avgErWait ?? '45 mins' }}</span>
         </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+          <span class="opacity-80">Revenue Today:</span>
+          <span class="font-semibold">Rs {{ number_format($revToday ?? 0) }}</span>
+        </div>
+      </div>
     </div>
 
-    {{-- 🔹 Revenue Analytics --}}
-    <div class="bg-gray-50 border rounded-lg p-6 shadow mb-6">
-        <h3 class="text-lg font-semibold mb-4 text-gray-800">Revenue Analytics</h3>
-        <form method="GET" class="flex flex-wrap items-center gap-3 mb-4">
-            <label for="filter" class="text-gray-700">View by:</label>
-            <select name="filter" id="filter" class="border-gray-300 rounded p-2" onchange="this.form.submit()">
-                <option value="daily" {{ $filter==='daily'?'selected':'' }}>Daily</option>
-                <option value="monthly" {{ $filter==='monthly'?'selected':'' }}>Monthly</option>
-                <option value="yearly" {{ $filter==='yearly'?'selected':'' }}>Yearly</option>
-            </select>
-        </form>
-        <div class="bg-white p-4 rounded shadow">
-            <div class="relative" style="height:250px; width:100%;">
-                <canvas id="filterRevenueChart"></canvas>
-            </div>
+    {{-- ===== Compact Interactive Charts (laptop-friendly heights) ===== --}}
+    <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6 mt-5">
+
+      {{-- Patient Flow (line) --}}
+      <div class="bg-white rounded-xl shadow border p-3">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-gray-800 font-semibold text-sm">Patient Flow (7 Days)</h3>
+          <span class="text-xs text-gray-500">Trend</span>
         </div>
+        <div class="relative h-40"><canvas id="chartPatientFlow"></canvas></div>
+      </div>
+
+      {{-- Admissions vs Discharges (bars) --}}
+      <div class="bg-white rounded-xl shadow border p-3">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-gray-800 font-semibold text-sm">Admissions vs Discharges</h3>
+          <span class="text-xs text-gray-500">{{ now()->format('M Y') }}</span>
+        </div>
+        <div class="relative h-40"><canvas id="chartAdmitDisc"></canvas></div>
+      </div>
+
+      {{-- Capacity (stacked) --}}
+      <div class="bg-white rounded-xl shadow border p-3">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-gray-800 font-semibold text-sm">Capacity Overview</h3>
+          <span class="text-xs text-gray-500">Occupied vs Free</span>
+        </div>
+        <div class="relative h-40"><canvas id="chartCapacity"></canvas></div>
+      </div>
+
+      {{-- Utilization (donut) --}}
+      <div class="bg-white rounded-xl shadow border p-3">
+        <div class="flex items-center justify-between mb-1">
+          <h3 class="text-gray-800 font-semibold text-sm">Procedure Utilization</h3>
+          <span class="text-xs text-gray-500">OR Block</span>
+        </div>
+        <div class="relative h-40"><canvas id="chartUtilization"></canvas></div>
+      </div>
+
     </div>
+
+  </div>
 </div>
 
 {{-- Chart.js --}}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-const patientCtx = document.getElementById('patientsChart');
-new Chart(patientCtx, {
-    type: 'line',
-    data: {
-        labels: @json($patientsChart['labels']),
-        datasets: [{
-            label: 'Patients',
-            data: @json($patientsChart['data']),
-            borderColor: '#3b82f6',
-            backgroundColor: 'rgba(59,130,246,0.1)',
-            borderWidth: 2,
-            tension: 0.3,
-            fill: true
-        }]
-    },
-    options: { responsive: true, maintainAspectRatio: false, layout: { padding: 5 } }
-});
+const BLUE = '#2563eb', BLUE_FILL='rgba(37,99,235,0.15)';
+const EMERALD='#10b981', AMBER='#f59e0b', SLATE='#64748b';
 
-const revenueCtx = document.getElementById('revenueChart');
-new Chart(revenueCtx, {
-    type: 'bar',
-    data: {
-        labels: @json($revenueChart['labels']),
-        datasets: [{
-            label: 'Revenue (Rs)',
-            data: @json($revenueChart['data']),
-            backgroundColor: 'rgba(234,179,8,0.6)',
-            borderColor: '#eab308',
-            borderWidth: 1
-        }]
-    },
-    options: { responsive: true, maintainAspectRatio: false, layout: { padding: 5 } }
-});
+function grad(ctx, color){
+  const g = ctx.createLinearGradient(0,0,0,160);
+  g.addColorStop(0, color); g.addColorStop(1,'rgba(0,0,0,0)');
+  return g;
+}
 
-// Pie Chart (OPD vs Emergency)
-const pieCtx = document.getElementById('opdPieChart');
-new Chart(pieCtx, {
-    type: 'pie',
-    data: {
-        labels: ['OPD', 'Emergency'],
-        datasets: [{
-            data: [{{ $opdCount }}, {{ $emergencyCount }}],
-            backgroundColor: ['#3b82f6', '#ef4444']
-        }]
-    },
-    options: { responsive: true, maintainAspectRatio: false, layout: { padding: 5 } }
-});
+// ---- Patient Flow (line)
+(() => {
+  const el = document.getElementById('chartPatientFlow'); if(!el) return;
+  const labels = {!! json_encode(($pfLabels ?? data_get($patientsChart ?? [], 'labels', []))) !!};
+  const data   = {!! json_encode(($pfData   ?? data_get($patientsChart ?? [], 'data',   []))) !!};
+  const ctx = el.getContext('2d');
+  new Chart(ctx, {
+    type:'line',
+    data:{ labels, datasets:[{
+      label:'Patients', data,
+      borderColor: BLUE, backgroundColor: grad(ctx, BLUE_FILL),
+      borderWidth:2, fill:true, tension:.35, pointRadius:0
+    }]},
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+      scales:{ x:{grid:{display:false}}, y:{grid:{color:'#eef2f7'}, ticks:{precision:0}} } }
+  });
+})();
 
-// Filter-based Revenue
-const filterCtx = document.getElementById('filterRevenueChart');
-new Chart(filterCtx, {
-    type: 'line',
-    data: {
-        labels: @json($revenues->keys()->map(fn($p) => $p)),
-        datasets: [{
-            label: 'Revenue',
-            data: @json($revenues->values()),
-            borderColor: '#10b981',
-            backgroundColor: 'rgba(16,185,129,0.1)',
-            borderWidth: 2,
-            fill: true
-        }]
-    },
-    options: { responsive: true, maintainAspectRatio: false, layout: { padding: 5 } }
-});
+// ---- Admissions vs Discharges (grouped bars)
+(() => {
+  const el = document.getElementById('chartAdmitDisc'); if(!el) return;
+  const labels = {!! json_encode(($adLabels ?? data_get($revenueChart ?? [], 'labels', []))) !!};
+  const admits = {!! json_encode(($admissions ?? [])) !!};
+  const dischs = {!! json_encode(($discharges ?? [])) !!};
+  new Chart(el, {
+    type:'bar',
+    data:{ labels, datasets:[
+      {label:'Admitted', data: admits, backgroundColor: EMERALD},
+      {label:'Discharged', data: dischs, backgroundColor: AMBER}
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}},
+      scales:{ x:{stacked:false}, y:{beginAtZero:true, ticks:{precision:0}} } }
+  });
+})();
+
+// ---- Capacity (stacked)
+(() => {
+  const el = document.getElementById('chartCapacity'); if(!el) return;
+  const labels = {!! json_encode(($capacityLabels ?? ['ICU','ER','Med-Surg','Ward A','Ward B'])) !!};
+  const occ    = {!! json_encode(($capacityOccupied ?? [18,22,35,28,30])) !!};
+  const free   = {!! json_encode(($capacityFree ?? [2,8,5,12,10])) !!};
+  new Chart(el, {
+    type:'bar',
+    data:{ labels, datasets:[
+      {label:'Occupied', data: occ,  backgroundColor: BLUE},
+      {label:'Free',     data: free, backgroundColor: SLATE}
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom'}},
+      scales:{ x:{stacked:true}, y:{stacked:true, beginAtZero:true, ticks:{precision:0}} } }
+  });
+})();
+
+// ---- Utilization (donut with center text)
+(() => {
+  const el = document.getElementById('chartUtilization'); if(!el) return;
+  const util = Number({!! json_encode(($procUtil ?? 72)) !!});
+  new Chart(el, {
+    type:'doughnut',
+    data:{ labels:['Used','Available'], datasets:[
+      { data:[util, 100-util], backgroundColor:[AMBER, '#e5e7eb'], borderWidth:0, cutout:'72%' }
+    ]},
+    options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} },
+    plugins:[{
+      id:'centerText',
+      afterDraw(c){
+        const {ctx} = c; ctx.save();
+        ctx.font='600 14px ui-sans-serif,system-ui';
+        ctx.fillStyle='#111827'; ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.fillText(util + '%', c.width/2, c.height/2); ctx.restore();
+      }
+    }]
+  });
+})();
 </script>
 @endsection

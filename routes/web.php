@@ -92,17 +92,18 @@ Route::middleware(['auth', 'role:Admin|Super Admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
-
-        // 📊 Admin Dashboard (now handled by Admin\DashboardController)
+        // 📊 Admin Dashboard
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-        // 🩺 Doctor Management (Admin\Admin\DoctorController)
-        Route::get('/doctors', [DoctorController::class, 'index'])->name('doctors.index');
-        Route::get('/doctors/create', [DoctorController::class, 'create'])->name('doctors.create');
-        Route::post('/doctors', [DoctorController::class, 'store'])->name('doctors.store');
-        Route::get('/doctors/{doctor}/edit', [DoctorController::class, 'edit'])->name('doctors.edit');
-        Route::put('/doctors/{doctor}', [DoctorController::class, 'update'])->name('doctors.update');
-        Route::delete('/doctors/{doctor}', [DoctorController::class, 'destroy'])->name('doctors.destroy');
+        // 🩺 Doctor Management
+        Route::resource('doctors', DoctorController::class)->except(['show']);
+        // This generates:
+        // admin.doctors.index   GET    /admin/doctors
+        // admin.doctors.create  GET    /admin/doctors/create
+        // admin.doctors.store   POST   /admin/doctors
+        // admin.doctors.edit    GET    /admin/doctors/{doctor}/edit
+        // admin.doctors.update  PUT    /admin/doctors/{doctor}
+        // admin.doctors.destroy DELETE /admin/doctors/{doctor}
     });
 
 
