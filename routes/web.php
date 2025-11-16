@@ -8,10 +8,12 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\BillController;
 use App\Http\Controllers\ReceptionController;
+use App\Http\Controllers\Reception\LabBillController;
 
 // Admin
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DoctorController;
+use App\Http\Controllers\Admin\LabTestController;
 
 // Super Admin
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
@@ -88,7 +90,20 @@ Route::middleware(['auth', 'role:Receptionist|Admin|Super Admin'])
         Route::post('bills', [BillController::class, 'store'])->name('bills.store');
         Route::get('bills/{bill}', [BillController::class, 'show'])->name('bills.show');
 
-        // 🧭 Reception Dashboard
+
+        //  Route::get('lab-bills', [LabBillController::class, 'index'])->name('lab-bills.index');
+        // Route::get('lab-bills/create', [LabBillController::class, 'create'])->name('lab-bills.create');
+        // Route::post('lab-bills', [LabBillController::class, 'store'])->name('lab-bills.store');
+        // Route::get('lab-bills/{labBill}', [LabBillController::class, 'show'])->name('lab-bills.show');
+
+        // // Cancel bill
+        // Route::post('lab-bills/{labBill}/cancel', [LabBillController::class, 'cancel'])->name('lab-bills.cancel');
+           // LAB BILLS
+         Route::get('lab-bills/find-patient', [LabBillController::class, 'findPatient'])
+            ->name('lab-bills.find-patient');
+
+        Route::resource('lab-bills', LabBillController::class)
+            ->only(['index', 'create', 'store', 'show']);
         Route::get('/dashboard', [ReceptionController::class, 'dashboard'])->name('dashboard');
     });
 
@@ -100,7 +115,7 @@ Route::middleware(['auth', 'role:Admin|Super Admin'])
     ->group(function () {
         // 📊 Admin Dashboard
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
+  Route::resource('lab-tests', LabTestController::class)->except(['show']);
         // 🩺 Doctor Management
         Route::resource('doctors', DoctorController::class)->except(['show']);
         // Generates:

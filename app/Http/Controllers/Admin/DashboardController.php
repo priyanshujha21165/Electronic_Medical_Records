@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
+use App\Models\LabTest;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -26,14 +27,14 @@ class DashboardController extends Controller
         $todayPatients     = Patient::whereDate('created_at', today())->count();
         $todayAppointments = Appointment::whereDate('created_at', today())->count();
         $todayRevenue      = Bill::whereDate('billing_date', today())->sum('final_amount');
-
+         $labTestsCount = LabTest::count(); 
         $recentBills = Bill::latest()->take(30)->get([
             'bill_no', 'patient_name', 'doctor_name', 'final_amount', 'billing_date', 'payment_mode', 'section'
         ]);
 
         return view('admin.dashboard', compact(
             'totalPatients', 'totalDoctors', 'totalAppointments', 'totalRevenue',
-            'todayPatients', 'todayAppointments', 'todayRevenue', 'recentBills'
+            'todayPatients', 'todayAppointments', 'todayRevenue', 'recentBills','labTestsCount' 
         ));
     }
 }

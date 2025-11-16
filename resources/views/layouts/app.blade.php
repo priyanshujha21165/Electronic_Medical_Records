@@ -64,6 +64,7 @@
                           <a href="{{ route('reception.appointments.index') }}" class="block px-3 py-2 hover:bg-gray-50">Appointments</a>
                           <a href="{{ route('reception.bills.index') }}" class="block px-3 py-2 hover:bg-gray-50">Bills</a>
                           <a href="{{ route('reception.bills.create') }}" class="block px-3 py-2 hover:bg-gray-50">Generate Bill</a>
+                          <a href="{{ route('reception.lab-bills.index') }}" class="block px-3 py-2 hover:bg-gray-50">Lab Bills</a>           
                           <div class="my-1 border-t"></div>
                         @endrole
 
