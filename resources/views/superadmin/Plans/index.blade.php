@@ -1,33 +1,57 @@
-@extends('layouts.adminlte')
-@section('title','Plans')
+@extends('layouts.superadminlte')
+
+@section('title', 'Plans | MedicalHmr')
+
 @section('content')
 <div class="container-fluid">
-  <div class="card card-outline card-primary">
-    <div class="card-header d-flex justify-content-between align-items-center">
-      <h3 class="card-title">Plans</h3>
-      <a class="btn btn-sm btn-primary" href="{{ route('superadmin.plans.create') }}">New Plan</a>
+
+    <div class="row mb-3">
+        <div class="col-sm-6">
+            <h1>Subscription Plans</h1>
+        </div>
+        <div class="col-sm-6 text-right">
+            {{-- If you later add create form --}}
+            {{-- <a href="{{ route('superadmin.plans.create') }}" class="btn btn-primary btn-sm">+ New Plan</a> --}}
+        </div>
     </div>
-    <div class="card-body table-responsive p-0">
-      <table class="table table-striped mb-0">
-        <thead><tr><th>Name</th><th>Price (mo)</th><th>Max Users</th><th>Active</th><th>Actions</th></tr></thead>
-        <tbody>
-          @foreach($plans as $p)
-            <tr>
-              <td>{{ $p->name }}</td>
-              <td>{{ $p->price_monthly }}</td>
-              <td>{{ $p->max_users }}</td>
-              <td><span class="badge badge-{{ $p->is_active?'success':'secondary' }}">{{ $p->is_active?'Yes':'No' }}</span></td>
-              <td>
-                <a href="{{ route('superadmin.plans.edit',$p) }}" class="btn btn-xs btn-outline-secondary">Edit</a>
-                <form action="{{ route('superadmin.plans.destroy',$p) }}" method="POST" class="d-inline">@csrf @method('DELETE')
-                  <button class="btn btn-xs btn-outline-danger">Delete</button>
-                </form>
-              </td>
-            </tr>
-          @endforeach
-        </tbody>
-      </table>
+
+    @if (session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Plan Name</th>
+                    {{-- Optional: only show if you have such columns --}}
+                    {{-- <th>Price (Monthly)</th> --}}
+                    {{-- <th>Duration</th> --}}
+                </tr>
+                </thead>
+                <tbody>
+                @forelse ($plans as $plan)
+                    <tr>
+                        <td>{{ $plan->id }}</td>
+                        <td>{{ $plan->name }}</td>
+
+                        {{-- If you later add price/duration columns, uncomment & adjust --}}
+                        {{-- <td>{{ $plan->price_monthly ?? '-' }}</td> --}}
+                        {{-- <td>{{ $plan->duration_months ?? '-' }} months</td> --}}
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="3" class="text-center p-3">
+                            No plans found.
+                        </td>
+                    </tr>
+                @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
-  </div>
+
 </div>
 @endsection

@@ -1,4 +1,4 @@
-@extends('layouts.adminlte')
+@extends('layouts.superadminlte')
 
 @section('title','Superadmin Dashboard')
 

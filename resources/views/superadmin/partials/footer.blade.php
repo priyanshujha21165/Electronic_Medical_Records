@@ -1,3 +1,6 @@
-<footer class="main-footer text-center">
-  <strong>© {{ date('Y') }} MedicalHmr</strong> | Super Admin Panel
+<footer class="main-footer text-sm">
+    <strong>&copy; {{ date('Y') }} MedicalHmr.</strong>
+    <div class="float-right d-none d-sm-inline-block">
+        <b>Version</b> 1.0
+    </div>
 </footer>
