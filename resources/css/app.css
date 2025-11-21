@@ -1,6 +1,6 @@
-/* @tailwind base;
+@tailwind base;
 @tailwind components;
-@tailwind utilities; */
+@tailwind utilities;
 /* --- Dashboard Styling Enhancements --- */
 .info-box {
     border-radius: 0.75rem;
@@ -55,8 +55,9 @@
     box-shadow: 0 5px 15px rgba(0,0,0,0.08);
 }
  */
-/* <!-- AdminLTE 3 assets (Bootstrap 4 + FA 5) -->
-<link rel="stylesheet" href="{{ asset('plugins/fontawesome-free/css/all.min.css') }}">
-<link rel="stylesheet" href="{{ asset('dist/css/adminlte.min.css') }}">
+/* AdminLTE 3 assets (Bootstrap 4 + FA 5) - these are intentionally not loaded via Tailwind build
+<link rel="stylesheet" href="{{ asset('plugins/fontawesome-free/css/all.min.css') }}"> 
+<link rel="stylesheet" href="{{ asset('dist/css/adminlte.min.css') }}"> 
 <script src="{{ asset('plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-<script src="{{ asset('dist/js/adminlte.min.js') }}"></script> */
+<script src="{{ asset('dist/js/adminlte.min.js') }}"></script>
+*/

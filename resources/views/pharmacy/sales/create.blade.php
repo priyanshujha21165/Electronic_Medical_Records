@@ -1,5 +1,8 @@
-<x-app-layout>
-<x-slot name="header"><h2 class="text-xl">New Sale</h2></x-slot>
+@extends('layouts.admin')
+
+@section('title', 'New Sale | Pharmacy')
+@section('page_header', 'New Sale')
+@section('content')
 <div class="p-4">
 @if($prescription)
 <p class="mb-3">Loaded prescription #{{ $prescription->id }} for patient ID {{ $prescription->patient_id }}</p>
@@ -20,5 +23,5 @@
 </div>
 <button class="btn btn-primary mt-3">Checkout</button>
 </form>
-</div>
-</x-app-layout>
+    </div>
+@endsection

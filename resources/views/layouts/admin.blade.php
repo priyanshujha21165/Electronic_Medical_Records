@@ -15,7 +15,10 @@
 
     <!-- AdminLTE -->
     <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+        href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+
+    {{-- Tailwind / App styles via Vite (includes Alpine.js via resources/js/app.js) --}}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @stack('styles')
 </head>

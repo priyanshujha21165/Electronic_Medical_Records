@@ -16,10 +16,10 @@ use App\Http\Controllers\Admin\DoctorController;
 use App\Http\Controllers\Admin\LabTestController;
 
 // Super Admin
-use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
-use App\Http\Controllers\SuperAdmin\ClientController as SAClientController;
-use App\Http\Controllers\SuperAdmin\SubscriptionController as SASubscriptionController;
-use App\Http\Controllers\SuperAdmin\PlanController as SAPlanController;
+use App\Http\Controllers\Superadmin\DashboardController as SuperAdminDashboardController;
+use App\Http\Controllers\Superadmin\ClientController as SAClientController;
+use App\Http\Controllers\Superadmin\SubscriptionController as SASubscriptionController;
+use App\Http\Controllers\Superadmin\PlanController as SAPlanController;
 
 /*
 |--------------------------------------------------------------------------

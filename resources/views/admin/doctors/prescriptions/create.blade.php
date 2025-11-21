@@ -1,5 +1,7 @@
-<x-app-layout>
-<x-slot name="header"><h2 class="text-xl">Prescription for {{ $patient->first_name }} {{ $patient->last_name }}</h2></x-slot>
+@extends('layouts.admin')
+@section('title', 'Prescription for ' . ($patient->first_name . ' ' . $patient->last_name))
+@section('page_header', 'Prescription for ' . ($patient->first_name . ' ' . $patient->last_name))
+@section('content')
 <div class="p-4">
 <form method="POST" action="{{ route('doctor.prescriptions.store',$appointment) }}">
 @csrf
@@ -18,5 +20,5 @@
 <textarea name="remarks" class="input w-full" placeholder="Remarks"></textarea>
 <button class="btn btn-primary mt-3">Save Prescription</button>
 </form>
-</div>
-</x-app-layout>
+    </div>
+@endsection

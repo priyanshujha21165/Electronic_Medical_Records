@@ -1,5 +1,7 @@
-<x-app-layout>
-<x-slot name="header"><h2 class="text-xl">My Appointments</h2></x-slot>
+@extends('layouts.admin')
+@section('title','My Appointments')
+@section('page_header','My Appointments')
+@section('content')
 <div class="p-4">
 <table class="table w-full">
 <thead><tr><th>When</th><th>Patient</th><th>Status</th><th>Actions</th></tr></thead>
@@ -22,5 +24,5 @@
 </tbody>
 </table>
 {{ $list->links() }}
-</div>
-</x-app-layout>
+    </div>
+@endsection
