@@ -1,4 +1,5 @@
-@extends('layouts.admin')
+@extends('layouts.receptionlte')
+
 
 @section('title', 'Bill Receipt')
 

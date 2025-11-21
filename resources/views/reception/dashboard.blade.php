@@ -1,242 +1,232 @@
-@extends('layouts.admin')
+
+@extends('layouts.receptionlte')
 
 @section('title', 'Reception Dashboard')
 
 @section('content')
-<div class="max-w-7xl mx-auto py-8 px-4">
 
-    {{-- Header + Quick actions --}}
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-        <div>
-            <h1 class="text-2xl font-semibold text-gray-800">
-                Reception Dashboard
-            </h1>
-            <p class="text-sm text-gray-500 mt-1">
-                Quick overview of patients, appointments and billing.
-            </p>
-        </div>
+    {{-- Header + quick actions --}}
+    <div class="row mb-3">
+        <div class="col-12 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center">
+            <div>
+                <h1 class="h3 mb-1">Reception Dashboard</h1>
+                <p class="text-muted mb-0">
+                    Quick overview of patients, appointments and billing.
+                </p>
+            </div>
 
-        <div class="flex flex-wrap gap-2">
-            <a href="{{ route('reception.patients.create') }}"
-               class="inline-flex items-center px-3 py-2 rounded-md bg-blue-600 text-white text-xs font-medium shadow hover:bg-blue-700">
-                + New Patient
-            </a>
-            <a href="{{ route('reception.appointments.create') }}"
-               class="inline-flex items-center px-3 py-2 rounded-md bg-emerald-600 text-white text-xs font-medium shadow hover:bg-emerald-700">
-                + New Appointment
-            </a>
-            <a href="{{ route('reception.bills.create') }}"
-               class="inline-flex items-center px-3 py-2 rounded-md bg-indigo-600 text-white text-xs font-medium shadow hover:bg-indigo-700">
-                + New Bill
-            </a>
-            @if(Route::has('reception.lab-bills.create'))
-                <a href="{{ route('reception.lab-bills.create') }}"
-                   class="inline-flex items-center px-3 py-2 rounded-md bg-teal-600 text-white text-xs font-medium shadow hover:bg-teal-700">
-                    + New Lab Bill
+            <div class="mt-3 mt-md-0">
+                <a href="{{ route('reception.patients.create') }}" class="btn btn-sm btn-primary mr-1 mb-1">
+                    <i class="fas fa-user-plus mr-1"></i> New Patient
                 </a>
-            @endif
-        </div>
-    </div>
-
-    {{-- Top stats --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div class="bg-white rounded-lg shadow p-4">
-            <div class="text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                Total Patients
-            </div>
-            <div class="mt-2 text-2xl font-bold text-gray-800">
-                {{ $totalPatients ?? 0 }}
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow p-4">
-            <div class="text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                Total Appointments
-            </div>
-            <div class="mt-2 text-2xl font-bold text-gray-800">
-                {{ $totalAppointments ?? 0 }}
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow p-4">
-            <div class="text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                Total Revenue
-            </div>
-            <div class="mt-2 text-2xl font-bold text-gray-800">
-                Rs {{ number_format($totalRevenue ?? 0, 0) }}
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow p-4">
-            <div class="text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                Today (Patients / Appts / Revenue)
-            </div>
-            <div class="mt-2 text-sm text-gray-800 space-y-1">
-                <div>Patients: <span class="font-semibold">{{ $todayPatients ?? 0 }}</span></div>
-                <div>Appointments: <span class="font-semibold">{{ $todayAppointments ?? 0 }}</span></div>
-                <div>Revenue: <span class="font-semibold">Rs {{ number_format($todayRevenue ?? 0, 0) }}</span></div>
+                <a href="{{ route('reception.appointments.create') }}" class="btn btn-sm btn-success mr-1 mb-1">
+                    <i class="fas fa-calendar-plus mr-1"></i> New Appointment
+                </a>
+                <a href="{{ route('reception.bills.create') }}" class="btn btn-sm btn-info mr-1 mb-1">
+                    <i class="fas fa-file-invoice-dollar mr-1"></i> New Bill
+                </a>
+                @if(Route::has('reception.lab-bills.create'))
+                    <a href="{{ route('reception.lab-bills.create') }}" class="btn btn-sm btn-teal mb-1"
+                       style="background-color:#138f8f;border-color:#138f8f;">
+                        <i class="fas fa-vials mr-1"></i> New Lab Bill
+                    </a>
+                @endif
             </div>
         </div>
     </div>
 
-    {{-- Middle section: Today's appointments + Recent bills --}}
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    {{-- Top stats: 4 small boxes --}}
+    <div class="row">
+        <div class="col-lg-3 col-6">
+            <div class="small-box bg-info">
+                <div class="inner">
+                    <h3>{{ $totalPatients ?? 0 }}</h3>
+                    <p>Total Patients</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-user-injured"></i>
+                </div>
+            </div>
+        </div>
 
+        <div class="col-lg-3 col-6">
+            <div class="small-box bg-success">
+                <div class="inner">
+                    <h3>{{ $totalAppointments ?? 0 }}</h3>
+                    <p>Total Appointments</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-6">
+            <div class="small-box bg-warning">
+                <div class="inner">
+                    <h3>Rs {{ number_format($totalRevenue ?? 0, 0) }}</h3>
+                    <p>Total Revenue</p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-6">
+            <div class="small-box bg-secondary">
+                <div class="inner">
+                    <h5 class="mb-1">Today</h5>
+                    <p class="mb-1">Patients: <strong>{{ $todayPatients ?? 0 }}</strong></p>
+                    <p class="mb-1">Appointments: <strong>{{ $todayAppointments ?? 0 }}</strong></p>
+                    <p class="mb-0">Revenue: <strong>Rs {{ number_format($todayRevenue ?? 0, 0) }}</strong></p>
+                </div>
+                <div class="icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Middle row: Today's Appointments & Recent Bills --}}
+    <div class="row">
         {{-- Today's Appointments --}}
-        <div class="bg-white rounded-lg shadow">
-            <div class="px-4 py-3 border-b flex items-center justify-between">
-                <h2 class="text-sm font-semibold text-gray-800">
-                    Today's Appointments
-                </h2>
-                <a href="{{ route('reception.appointments.index') }}"
-                   class="text-xs text-blue-600 hover:underline">
-                    View all
-                </a>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="min-w-full text-sm">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Patient</th>
-                            <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Doctor</th>
-                            <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Time</th>
-                            <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-100">
-                        @forelse($todayAppointmentsList ?? [] as $appointment)
+        <div class="col-lg-6">
+            <div class="card card-outline card-primary">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0 text-sm">Today's Appointments</h3>
+                    <a href="{{ route('reception.appointments.index') }}" class="text-sm">
+                        View all
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm mb-0">
+                            <thead class="thead-light">
                             <tr>
-                                <td class="px-3 py-2 text-gray-800">
-                                    {{ $appointment->patient->full_name ?? $appointment->patient_name ?? '-' }}
-                                </td>
-                                <td class="px-3 py-2 text-gray-800">
-                                    {{ $appointment->doctor->name ?? $appointment->doctor_name ?? '-' }}
-                                </td>
-                                <td class="px-3 py-2 text-gray-700">
-                                    {{ optional($appointment->scheduled_at)->format('h:i A') }}
-                                </td>
-                                <td class="px-3 py-2">
-                                    <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold
-                                        @if(($appointment->status ?? '') === 'CONFIRMED') bg-green-100 text-green-700
-                                        @elseif(($appointment->status ?? '') === 'CANCELLED') bg-red-100 text-red-700
-                                        @else bg-gray-100 text-gray-700 @endif">
-                                        {{ ucfirst(strtolower($appointment->status ?? 'PENDING')) }}
-                                    </span>
-                                </td>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Time</th>
+                                <th>Status</th>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="4" class="px-3 py-4 text-center text-gray-500 text-xs">
-                                    No appointments scheduled for today.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                            </thead>
+                            <tbody>
+                            @forelse($todayAppointmentsList ?? [] as $appointment)
+                                <tr>
+                                    <td>{{ $appointment->patient->full_name ?? $appointment->patient_name ?? '-' }}</td>
+                                    <td>{{ $appointment->doctor->name ?? $appointment->doctor_name ?? '-' }}</td>
+                                    <td>{{ optional($appointment->scheduled_at)->format('h:i A') }}</td>
+                                    <td>
+                                        @php
+                                            $status = strtoupper($appointment->status ?? 'PENDING');
+                                        @endphp
+                                        <span class="badge
+                                            @if($status === 'CONFIRMED') badge-success
+                                            @elseif($status === 'CANCELLED') badge-danger
+                                            @else badge-secondary @endif">
+                                            {{ ucfirst(strtolower($status)) }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">
+                                        No appointments scheduled for today.
+                                    </td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
 
         {{-- Recent Bills --}}
-        <div class="bg-white rounded-lg shadow">
-            <div class="px-4 py-3 border-b flex items-center justify-between">
-                <h2 class="text-sm font-semibold text-gray-800">
-                    Recent Bills
-                </h2>
-                <a href="{{ route('reception.bills.index') }}"
-                   class="text-xs text-blue-600 hover:underline">
-                    View all
-                </a>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="min-w-full text-sm">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Bill No</th>
-                            <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Patient</th>
-                            <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Amount</th>
-                            <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Date</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-100">
-                        @forelse($recentBills ?? [] as $bill)
+        <div class="col-lg-6">
+            <div class="card card-outline card-info">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0 text-sm">Recent Bills</h3>
+                    <a href="{{ route('reception.bills.index') }}" class="text-sm">
+                        View all
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm mb-0">
+                            <thead class="thead-light">
                             <tr>
-                                <td class="px-3 py-2 text-gray-800">
-                                    {{ $bill->bill_no ?? '-' }}
-                                </td>
-                                <td class="px-3 py-2 text-gray-800">
-                                    {{ $bill->patient_name ?? '-' }}
-                                </td>
-                                <td class="px-3 py-2 text-gray-800">
-                                    Rs {{ number_format($bill->final_amount ?? 0, 2) }}
-                                </td>
-                                <td class="px-3 py-2 text-gray-700">
-                                    {{ \Carbon\Carbon::parse($bill->billing_date ?? $bill->created_at)->format('d M Y') }}
-                                </td>
+                                <th>Bill No</th>
+                                <th>Patient</th>
+                                <th>Amount</th>
+                                <th>Date</th>
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="4" class="px-3 py-4 text-center text-gray-500 text-xs">
-                                    No recent bills found.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                            </thead>
+                            <tbody>
+                            @forelse($recentBills ?? [] as $bill)
+                                <tr>
+                                    <td>{{ $bill->bill_no ?? '-' }}</td>
+                                    <td>{{ $bill->patient_name ?? '-' }}</td>
+                                    <td>Rs {{ number_format($bill->final_amount ?? 0, 2) }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($bill->billing_date ?? $bill->created_at)->format('d M Y') }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">
+                                        No recent bills found.
+                                    </td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    {{-- Recent Patients --}}
-    <div class="bg-white rounded-lg shadow">
-        <div class="px-4 py-3 border-b flex items-center justify-between">
-            <h2 class="text-sm font-semibold text-gray-800">
-                Recently Registered Patients
-            </h2>
-            <a href="{{ route('reception.patients.index') }}"
-               class="text-xs text-blue-600 hover:underline">
-                View all
-            </a>
-        </div>
-
-        <div class="overflow-x-auto">
-            <table class="min-w-full text-sm">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Patient ID</th>
-                        <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Name</th>
-                        <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Contact</th>
-                        <th class="px-3 py-2 text-left text-xs font-semibold text-gray-500 uppercase">Registered On</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-100">
-                    @forelse($recentPatients ?? [] as $patient)
-                        <tr>
-                            <td class="px-3 py-2 text-gray-800">
-                                {{ $patient->patient_id ?? $patient->id }}
-                            </td>
-                            <td class="px-3 py-2 text-gray-800">
-                                {{ $patient->full_name ?? ($patient->first_name . ' ' . $patient->last_name) }}
-                            </td>
-                            <td class="px-3 py-2 text-gray-700">
-                                {{ $patient->contact_number ?? '-' }}
-                            </td>
-                            <td class="px-3 py-2 text-gray-700">
-                                {{ optional($patient->created_at)->format('d M Y, h:i A') }}
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="px-3 py-4 text-center text-gray-500 text-xs">
-                                No recent patients found.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+    {{-- Recently Registered Patients --}}
+    <div class="row">
+        <div class="col-12">
+            <div class="card card-outline card-secondary">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0 text-sm">Recently Registered Patients</h3>
+                    <a href="{{ route('reception.patients.index') }}" class="text-sm">
+                        View all
+                    </a>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm mb-0">
+                            <thead class="thead-light">
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Name</th>
+                                <th>Contact</th>
+                                <th>Registered On</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @forelse($recentPatients ?? [] as $patient)
+                                <tr>
+                                    <td>{{ $patient->patient_id ?? $patient->id }}</td>
+                                    <td>{{ $patient->full_name ?? ($patient->first_name . ' ' . $patient->last_name) }}</td>
+                                    <td>{{ $patient->contact_number ?? '-' }}</td>
+                                    <td>{{ optional($patient->created_at)->format('d M Y, h:i A') }}</td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">
+                                        No recent patients found.
+                                    </td>
+                                </tr>
+                            @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-</div>
 @endsection

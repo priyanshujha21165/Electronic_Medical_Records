@@ -67,7 +67,7 @@
     <aside class="main-sidebar sidebar-dark-primary elevation-4">
         <!-- Brand Logo -->
         <a href="{{ route('admin.dashboard') }}" class="brand-link">
-            <span class="brand-text font-weight-light">MedicalHmr Admin</span>
+            <span class="brand-text font-weight-light">Emr Admin</span>
         </a>
 
         <!-- Sidebar -->

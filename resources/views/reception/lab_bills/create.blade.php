@@ -1,4 +1,5 @@
-@extends('layouts.admin')
+@extends('layouts.receptionlte')
+
 
 @section('title', 'Generate Lab Bill')
 
@@ -112,9 +113,18 @@
 
                             {{-- RIGHT: Tests + Summary --}}
                             <div class="col-md-8">
-                                <h6 class="mb-3 font-weight-bold text-primary">Select Lab Tests</h6>
 
-                                <div class="table-responsive mb-3" style="max-height: 260px; overflow-y:auto;">
+                                {{-- Header + search --}}
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h6 class="mb-0 font-weight-bold text-primary">Select Lab Tests</h6>
+                                    <input type="text"
+                                           id="labTestSearch"
+                                           class="form-control form-control-sm"
+                                           style="max-width: 260px;"
+                                           placeholder="Search test by name or code">
+                                </div>
+
+                                <div class="table-responsive mb-2" style="max-height: 260px; overflow-y:auto;">
                                     <table class="table table-sm table-bordered mb-0">
                                         <thead class="thead-light">
                                             <tr>
@@ -126,7 +136,9 @@
                                         </thead>
                                         <tbody>
                                             @forelse($tests as $test)
-                                                <tr>
+                                                <tr class="lab-test-row"
+                                                    data-name="{{ strtolower($test->test_name) }}"
+                                                    data-code="{{ strtolower($test->test_code ?? '') }}">
                                                     <td class="text-center align-middle">
                                                         <input type="checkbox"
                                                                class="test-checkbox"
@@ -148,6 +160,14 @@
                                             @endforelse
                                         </tbody>
                                     </table>
+                                </div>
+
+                                {{-- Selected tests pills --}}
+                                <div class="mb-3">
+                                    <small class="text-muted d-block mb-1">
+                                        Selected tests (click × to remove):
+                                    </small>
+                                    <div id="selectedTestsContainer" class="d-flex flex-wrap"></div>
                                 </div>
 
                                 <h6 class="mb-3 font-weight-bold text-primary">Bill Summary</h6>
@@ -270,6 +290,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const finalDisplay       = document.getElementById("final_amount_display");
     const discountInput      = document.getElementById("discount_amount");
 
+    // search + rows + selected pills
+    const searchInput        = document.getElementById("labTestSearch");
+    const testRows           = document.querySelectorAll(".lab-test-row");
+    const selectedContainer  = document.getElementById("selectedTestsContainer");
+
     function recalcTotals() {
         let selectedTests = [];
         let total = 0;
@@ -297,11 +322,55 @@ document.addEventListener("DOMContentLoaded", function () {
         finalDisplay.value     = finalAmount.toFixed(2);
 
         testsJsonInput.value = JSON.stringify(selectedTests);
+
+        // ----- update selected tests pills -----
+        if (selectedContainer) {
+            selectedContainer.innerHTML = "";
+
+            selectedTests.forEach(test => {
+                const pill = document.createElement("button");
+                pill.type = "button";
+                pill.className = "btn btn-xs btn-outline-primary mr-1 mb-1";
+                pill.innerHTML = (test.name || "Test")
+                               + (test.code ? " (" + test.code + ")" : "")
+                               + " &times;";
+
+                pill.addEventListener("click", function () {
+                    // uncheck corresponding checkbox and recalc
+                    checkboxes.forEach(cb => {
+                        if (cb.dataset.id === String(test.id)) {
+                            cb.checked = false;
+                        }
+                    });
+                    recalcTotals();
+                });
+
+                selectedContainer.appendChild(pill);
+            });
+        }
     }
 
     checkboxes.forEach(cb => cb.addEventListener("change", recalcTotals));
     discountInput.addEventListener("input", recalcTotals);
     recalcTotals(); // initial
+
+    // -------- LIVE SEARCH IN LAB TESTS TABLE --------
+    if (searchInput) {
+        searchInput.addEventListener("input", function () {
+            const term = this.value.trim().toLowerCase();
+
+            testRows.forEach(row => {
+                const name = (row.dataset.name || "").toLowerCase();
+                const code = (row.dataset.code || "").toLowerCase();
+
+                if (!term || name.includes(term) || code.includes(term)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        });
+    }
 
     // -------- SIMPLE SUBMIT CHECK --------
     document.getElementById("labBillForm").addEventListener("submit", function (e) {
